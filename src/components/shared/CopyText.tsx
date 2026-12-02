@@ -1,18 +1,41 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Card, Badge } from 'react-bootstrap'
-import useCopy from 'use-copy'
 
 interface Props {
   children: string
 }
 
-const CopyText: React.FC<Props> = ({ children }) => {
-  const [copied, copy, setCopied] = useCopy(children);
+// navigator.clipboard only exists in secure contexts (https or localhost), so fall
+// back to the legacy execCommand approach, e.g. when testing over a LAN address.
+const copyToClipboard = async (text: string): Promise<boolean> => {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.select();
+    try {
+      return document.execCommand('copy');
+    } catch {
+      return false;
+    } finally {
+      document.body.removeChild(textarea);
+    }
+  }
+};
 
-  const copyWithTimeout = () => {
-    copy();
+const CopyText: React.FC<Props> = ({ children }) => {
+  const [copyStatus, setCopyStatus] = useState<'copied' | 'failed' | null>(null);
+
+  const copyWithTimeout = async () => {
+    const success = await copyToClipboard(children);
+    setCopyStatus(success ? 'copied' : 'failed');
     setTimeout(() => {
-      setCopied(false);
+      setCopyStatus(null);
     }, 1000);
   };
 
@@ -23,7 +46,11 @@ const CopyText: React.FC<Props> = ({ children }) => {
         style={{ cursor: 'pointer' }}
       >
         {children}
-        { copied && <Badge style={{ marginLeft: '0.5rem', padding: "5px 10px" }} pill bg="success">Copied!</Badge> }        
+        { copyStatus && (
+          <Badge style={{ marginLeft: '0.5rem', padding: "5px 10px" }} pill bg={copyStatus === 'copied' ? 'success' : 'danger'}>
+            {copyStatus === 'copied' ? 'Copied!' : 'Copy failed'}
+          </Badge>
+        )}
       </Card.Text>
     </>
   );

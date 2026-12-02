@@ -6,6 +6,9 @@ import { setupCashScriptLanguage, setCashScriptCompilerVersion, CASHSCRIPT_LANGU
 import { getCashScriptDiagnostics } from '@/editor/cashscript/diagnostics'
 import type * as Monaco from 'monaco-editor'
 import type { CashScriptVersion } from '@/editor/cashscript/version'
+
+loader.config({ paths: { vs: `https://cdn.jsdelivr.net/npm/monaco-editor@${__MONACO_VERSION__}/min/vs` } })
+
 interface Props {
   code: string
   setCode: (value: string) => void
