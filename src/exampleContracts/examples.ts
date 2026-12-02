@@ -14,7 +14,7 @@ contract TransferWithTimeout(pubkey sender, pubkey recipient, int timeout) {
         require(tx.time >= timeout);
     }
 }
-`
+`;
 
 export const exampleEscrowContract = `pragma cashscript ^0.14.0;
 
@@ -38,7 +38,7 @@ contract Escrow(bytes20 arbiter, bytes20 buyer, bytes20 seller) {
         require(sendsToBuyer || sendsToSeller);
     }
 }
-`
+`;
 
 export const exampleStramingMecenasContract = `pragma cashscript ^0.14.0;
 
@@ -98,7 +98,7 @@ contract StreamingMecenas(
         require(checkSig(s, pk));
     }
 }
-`
+`;
 
 export const exampleSharedFunctionsContract = `pragma cashscript ^0.14.0;
 
@@ -147,7 +147,7 @@ contract SharedFunctions(bytes20 ownerPkh) {
         require(checkSig(s, pk));
     }
 }
-`
+`;
 
 export const exampleDexContract = `pragma cashscript ^0.14.0;
 
@@ -189,4 +189,4 @@ contract DexContract(bytes20 poolOwnerPkh) {
         require(checkSig(poolOwnerSig, poolOwnerPk));
     }
 }
-`
+`;

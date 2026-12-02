@@ -1,4 +1,4 @@
-import React from 'react'
+import React from 'react';
 
 const Footer: React.FC = () => {
   return (
@@ -13,12 +13,15 @@ const Footer: React.FC = () => {
           textAlign: 'center',
           bottom: '0px',
           color: '#fff',
-          background: 'black'
-      }}>
-        <a href="https://cashscript.org" target="_blank" rel="noopener noreferrer">cashscript.org</a>
+          background: 'black',
+        }}
+      >
+        <a href="https://cashscript.org" target="_blank" rel="noopener noreferrer">
+          cashscript.org
+        </a>
       </div>
     </footer>
-  )
-}
+  );
+};
 
-export default Footer
+export default Footer;

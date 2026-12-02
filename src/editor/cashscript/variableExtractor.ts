@@ -30,7 +30,7 @@ export function extractVariables(sourceCode: string): ExtractedVariable[] {
   const contractMatch = codeWithoutComments.match(/contract\s+\w+\s*\(([^)]*)\)/);
   if (contractMatch && contractMatch[1]) {
     const params = parseParameters(contractMatch[1]);
-    params.forEach(param => {
+    params.forEach((param) => {
       variables.push({
         name: param.name,
         type: param.type,
@@ -47,7 +47,7 @@ export function extractVariables(sourceCode: string): ExtractedVariable[] {
   while ((functionMatch = functionRegex.exec(codeWithoutComments)) !== null) {
     const functionName = functionMatch[1];
     const params = parseParameters(functionMatch[2]);
-    params.forEach(param => {
+    params.forEach((param) => {
       variables.push({
         name: param.name,
         type: param.type,
@@ -71,7 +71,7 @@ export function extractVariables(sourceCode: string): ExtractedVariable[] {
   while ((localMatch = localVarRegex.exec(codeWithoutComments)) !== null) {
     const [, varType, modifiers, varName] = localMatch;
     // Avoid duplicates
-    if (!variables.some(v => v.name === varName)) {
+    if (!variables.some((v) => v.name === varName)) {
       variables.push({
         name: varName,
         type: varType,
@@ -109,7 +109,7 @@ export function extractVariables(sourceCode: string): ExtractedVariable[] {
 
       const [, varType, modifiers, varName] = declaration;
       // Avoid duplicates
-      if (variables.some(v => v.name === varName)) continue;
+      if (variables.some((v) => v.name === varName)) continue;
 
       variables.push({ name: varName, type: varType, scope, unused: hasUnusedModifier(modifiers) });
     }
@@ -247,14 +247,11 @@ export function getCurrentFunctionContext(sourceCode: string, offset: number): s
  * Gets variables available at a specific position in the code.
  * Takes into account the current function scope.
  */
-export function getAvailableVariables(
-  sourceCode: string,
-  offset: number
-): ExtractedVariable[] {
+export function getAvailableVariables(sourceCode: string, offset: number): ExtractedVariable[] {
   const allVariables = extractVariables(sourceCode);
   const currentFunction = getCurrentFunctionContext(sourceCode, offset);
 
-  return allVariables.filter(variable => {
+  return allVariables.filter((variable) => {
     // Variables marked `unused` are dropped right after their declaration and
     // cannot be referenced anywhere
     if (variable.unused) return false;

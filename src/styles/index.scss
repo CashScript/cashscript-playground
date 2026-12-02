@@ -12,8 +12,7 @@ body {
 }
 
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
 }
 
 .btn-secondary {
@@ -43,7 +42,7 @@ code {
   border-color: #6c757d;
 }
 
-.btn-outline-secondary{
+.btn-outline-secondary {
   padding: 2px 6px;
 }
 // pink switch
@@ -68,7 +67,9 @@ code {
 
 .App {
   min-height: 100vh;
-  transition: color ease-in-out 0.3s, background-color ease-in-out 0.3s;
+  transition:
+    color ease-in-out 0.3s,
+    background-color ease-in-out 0.3s;
 }
 
 a,
@@ -85,7 +86,8 @@ p {
   margin-top: -0.1rem;
 }
 
-h2, .h2 {
+h2,
+.h2 {
   font-size: 1.5rem;
 }
 

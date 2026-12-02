@@ -1,8 +1,8 @@
-import React, { useState } from 'react'
-import { Card, Badge } from 'react-bootstrap'
+import React, { useState } from 'react';
+import { Card, Badge } from 'react-bootstrap';
 
 interface Props {
-  children: string
+  children: string;
 }
 
 const CopyText: React.FC<Props> = ({ children }) => {
@@ -24,19 +24,20 @@ const CopyText: React.FC<Props> = ({ children }) => {
 
   return (
     <>
-      <Card.Text
-        onClick={copyWithTimeout}
-        style={{ cursor: 'pointer' }}
-      >
+      <Card.Text onClick={copyWithTimeout} style={{ cursor: 'pointer' }}>
         {children}
-        { copyStatus && (
-          <Badge style={{ marginLeft: '0.5rem', padding: "5px 10px" }} pill bg={copyStatus === 'copied' ? 'success' : 'danger'}>
+        {copyStatus && (
+          <Badge
+            style={{ marginLeft: '0.5rem', padding: '5px 10px' }}
+            pill
+            bg={copyStatus === 'copied' ? 'success' : 'danger'}
+          >
             {copyStatus === 'copied' ? 'Copied!' : 'Copy failed'}
           </Badge>
         )}
       </Card.Text>
     </>
   );
-}
+};
 
-export default CopyText
+export default CopyText;

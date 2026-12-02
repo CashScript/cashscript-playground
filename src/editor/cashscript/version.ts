@@ -16,9 +16,7 @@ let currentVersion: CashScriptVersion = '0.14';
 // re-registered to reflect a new version.
 const versionListeners: Array<(version: CashScriptVersion) => void> = [];
 
-export function onCashScriptCompilerVersionChange(
-  listener: (version: CashScriptVersion) => void,
-): void {
+export function onCashScriptCompilerVersionChange(listener: (version: CashScriptVersion) => void): void {
   versionListeners.push(listener);
 }
 
