@@ -1,0 +1,7 @@
+# Only install package versions that have been published for at least a day
+# (supply-chain safeguard; this is also the default in recent pnpm versions).
+minimumReleaseAge: 1440
+
+allowBuilds:
+  # Optional native file watcher pulled in by sass; prebuilt binaries are used, no build needed.
+  '@parcel/watcher': false

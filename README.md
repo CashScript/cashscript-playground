@@ -34,8 +34,8 @@ The CashScript-Playground is connected to the Bitcoin Cash mocknet by default, i
 ```
 git clone git@github.com:CashScript/cashscript-playground.git
 cd cashscript-playground
-yarn
-yarn dev
+pnpm install
+pnpm dev
 ```
 
 Open [http://localhost:5173](http://localhost:5173) with your browser to see the result.
