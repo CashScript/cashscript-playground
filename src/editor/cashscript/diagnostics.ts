@@ -20,10 +20,7 @@ interface CompileOptionsWithListeners {
   warningListener?: (warning: CashScriptWarning) => void;
 }
 
-type CompileStringWithListeners = (
-  code: string,
-  compilerOptions?: CompileOptionsWithListeners,
-) => Artifact;
+type CompileStringWithListeners = (code: string, compilerOptions?: CompileOptionsWithListeners) => Artifact;
 
 interface SourcePoint {
   line: number;
@@ -80,10 +77,7 @@ export function compileCashScript(code: string, compilerVersion: CashScriptVersi
   return compileStringByVersion[compilerVersion](code);
 }
 
-export function getCashScriptDiagnostics(
-  code: string,
-  compilerVersion: CashScriptVersion,
-): CashScriptDiagnostic[] {
+export function getCashScriptDiagnostics(code: string, compilerVersion: CashScriptVersion): CashScriptDiagnostic[] {
   const errorListener = new SafeErrorListener();
   const warnings: CashScriptDiagnostic[] = [];
   const warningListener = (warning: CashScriptWarning): void => {
@@ -131,10 +125,7 @@ class SafeErrorListener implements CashScriptErrorListener {
   }
 }
 
-function rangeFromOffendingToken<T>(
-  offendingSymbol: T,
-  fallbackPoint: SourcePoint,
-): ResolvedSourceLocation {
+function rangeFromOffendingToken<T>(offendingSymbol: T, fallbackPoint: SourcePoint): ResolvedSourceLocation {
   if (!offendingSymbol || typeof offendingSymbol !== 'object') {
     return { start: fallbackPoint, end: fallbackPoint };
   }
@@ -195,17 +186,11 @@ function diagnosticFromLocatedMessage(
   return {
     message,
     severity,
-    ...pointToMarkerRange(
-      location?.start ?? fallbackPoint,
-      location?.end ?? location?.start ?? fallbackPoint,
-    ),
+    ...pointToMarkerRange(location?.start ?? fallbackPoint, location?.end ?? location?.start ?? fallbackPoint),
   };
 }
 
-function pointToMarkerRange(
-  start: SourcePoint,
-  end: SourcePoint,
-): Omit<CashScriptDiagnostic, 'message' | 'severity'> {
+function pointToMarkerRange(start: SourcePoint, end: SourcePoint): Omit<CashScriptDiagnostic, 'message' | 'severity'> {
   const startPosition = pointToMarkerPosition(start);
   const endPosition = pointToMarkerPosition(end);
 
@@ -228,11 +213,8 @@ function expandEmptyMarkerRange(
   range: Omit<CashScriptDiagnostic, 'message' | 'severity'>,
 ): Omit<CashScriptDiagnostic, 'message' | 'severity'> {
   if (
-    range.endLineNumber > range.startLineNumber
-    || (
-      range.endLineNumber === range.startLineNumber
-      && range.endColumn > range.startColumn
-    )
+    range.endLineNumber > range.startLineNumber ||
+    (range.endLineNumber === range.startLineNumber && range.endColumn > range.startColumn)
   ) {
     return range;
   }

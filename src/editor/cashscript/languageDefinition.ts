@@ -34,8 +34,16 @@ function buildMonarchLanguage(version: string): CashScriptMonarchLanguage {
     tokenPostfix: '.cashscript',
 
     keywords: [
-      'pragma', 'cashscript', 'contract', 'function', 'constructor',
-      'if', 'else', 'require', 'new', 'constant',
+      'pragma',
+      'cashscript',
+      'contract',
+      'function',
+      'constructor',
+      'if',
+      'else',
+      'require',
+      'new',
+      'constant',
       // Loops (0.13+)
       ...(since013 ? ['for', 'while', 'do'] : []),
       // Imports, user-defined functions and the unused modifier (0.14+)
@@ -43,43 +51,101 @@ function buildMonarchLanguage(version: string): CashScriptMonarchLanguage {
     ],
 
     typeKeywords: [
-      'int', 'bool', 'string', 'pubkey', 'sig', 'datasig', 'byte',
-      'bytes', 'bytes1', 'bytes2', 'bytes3', 'bytes4', 'bytes5', 'bytes6', 'bytes7', 'bytes8',
-      'bytes9', 'bytes10', 'bytes11', 'bytes12', 'bytes13', 'bytes14', 'bytes15', 'bytes16',
-      'bytes17', 'bytes18', 'bytes19', 'bytes20', 'bytes21', 'bytes22', 'bytes23', 'bytes24',
-      'bytes25', 'bytes26', 'bytes27', 'bytes28', 'bytes29', 'bytes30', 'bytes31', 'bytes32',
+      'int',
+      'bool',
+      'string',
+      'pubkey',
+      'sig',
+      'datasig',
+      'byte',
+      'bytes',
+      'bytes1',
+      'bytes2',
+      'bytes3',
+      'bytes4',
+      'bytes5',
+      'bytes6',
+      'bytes7',
+      'bytes8',
+      'bytes9',
+      'bytes10',
+      'bytes11',
+      'bytes12',
+      'bytes13',
+      'bytes14',
+      'bytes15',
+      'bytes16',
+      'bytes17',
+      'bytes18',
+      'bytes19',
+      'bytes20',
+      'bytes21',
+      'bytes22',
+      'bytes23',
+      'bytes24',
+      'bytes25',
+      'bytes26',
+      'bytes27',
+      'bytes28',
+      'bytes29',
+      'bytes30',
+      'bytes31',
+      'bytes32',
     ],
 
     builtinFunctions: [
       // Math functions
-      'abs', 'min', 'max', 'within',
+      'abs',
+      'min',
+      'max',
+      'within',
       // Crypto functions
-      'checkSig', 'checkMultiSig', 'checkDataSig',
+      'checkSig',
+      'checkMultiSig',
+      'checkDataSig',
       // Hashing functions
-      'ripemd160', 'sha1', 'sha256', 'hash160', 'hash256',
+      'ripemd160',
+      'sha1',
+      'sha256',
+      'hash160',
+      'hash256',
       // Utility functions (date/slice exist pre-0.13)
-      'date', 'slice',
+      'date',
+      'slice',
       ...(since013 ? ['toPaddedBytes'] : []),
       // Introspection / debug
-      'tx', 'this', 'console',
+      'tx',
+      'this',
+      'console',
     ],
 
-    instantiations: [
-      'LockingBytecodeP2PKH', 'LockingBytecodeP2SH20', 'LockingBytecodeP2SH32', 'LockingBytecodeNullData',
-    ],
+    instantiations: ['LockingBytecodeP2PKH', 'LockingBytecodeP2SH20', 'LockingBytecodeP2SH32', 'LockingBytecodeNullData'],
 
-    timeUnits: [
-      'seconds', 'minutes', 'hours', 'days', 'weeks',
-    ],
+    timeUnits: ['seconds', 'minutes', 'hours', 'days', 'weeks'],
 
-    valueUnits: [
-      'satoshis', 'sats', 'finney', 'bits', 'bitcoin',
-    ],
+    valueUnits: ['satoshis', 'sats', 'finney', 'bits', 'bitcoin'],
 
     operators: [
-      '=', '>', '<', '!', '?', ':',
-      '==', '<=', '>=', '!=', '&&', '||',
-      '+', '-', '*', '/', '%', '&', '|', '^',
+      '=',
+      '>',
+      '<',
+      '!',
+      '?',
+      ':',
+      '==',
+      '<=',
+      '>=',
+      '!=',
+      '&&',
+      '||',
+      '+',
+      '-',
+      '*',
+      '/',
+      '%',
+      '&',
+      '|',
+      '^',
       // Bitwise inversion, shift, compound-assignment and increment/decrement (0.13+)
       ...(since013 ? ['~', '<<', '>>', '+=', '-=', '++', '--'] : []),
     ],
@@ -99,17 +165,20 @@ function buildMonarchLanguage(version: string): CashScriptMonarchLanguage {
           : []),
 
         // Identifiers and keywords
-        [/[a-zA-Z_]\w*/, {
-          cases: {
-            '@keywords': 'keyword',
-            '@typeKeywords': 'type',
-            '@builtinFunctions': 'predefined',
-            '@instantiations': 'type.identifier',
-            '@timeUnits': 'constant.numeric',
-            '@valueUnits': 'constant.numeric',
-            '@default': 'identifier',
+        [
+          /[a-zA-Z_]\w*/,
+          {
+            cases: {
+              '@keywords': 'keyword',
+              '@typeKeywords': 'type',
+              '@builtinFunctions': 'predefined',
+              '@instantiations': 'type.identifier',
+              '@timeUnits': 'constant.numeric',
+              '@valueUnits': 'constant.numeric',
+              '@default': 'identifier',
+            },
           },
-        }],
+        ],
 
         // Whitespace
         { include: '@whitespace' },
@@ -117,12 +186,15 @@ function buildMonarchLanguage(version: string): CashScriptMonarchLanguage {
         // Delimiters and operators
         [/[{}()\[\]]/, '@brackets'],
         [/[<>](?!@symbols)/, '@brackets'],
-        [/@symbols/, {
-          cases: {
-            '@operators': 'operator',
-            '@default': '',
+        [
+          /@symbols/,
+          {
+            cases: {
+              '@operators': 'operator',
+              '@default': '',
+            },
           },
-        }],
+        ],
 
         // Numbers
         [/0[xX][0-9a-fA-F]+/, 'number.hex'],
@@ -229,11 +301,11 @@ export function registerCashScriptLanguage(monaco: typeof Monaco): void {
     base: 'vs',
     inherit: true,
     rules: [
-      { token: 'keyword', foreground: '0000ff' },        // contract/function/if/require...
-      { token: 'type', foreground: '267f99' },            // int/bool/bytes/pubkey/unsafe casts
+      { token: 'keyword', foreground: '0000ff' }, // contract/function/if/require...
+      { token: 'type', foreground: '267f99' }, // int/bool/bytes/pubkey/unsafe casts
       { token: 'type.identifier', foreground: '267f99' }, // contract names + LockingBytecode classes
-      { token: 'predefined', foreground: '6f42c1' },      // built-in functions (checkSig, abs, tx...)
-      { token: 'constant.numeric', foreground: '098658' },// time/value units (sats, days...)
+      { token: 'predefined', foreground: '6f42c1' }, // built-in functions (checkSig, abs, tx...)
+      { token: 'constant.numeric', foreground: '098658' }, // time/value units (sats, days...)
     ],
     colors: {},
   });

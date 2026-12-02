@@ -1,5 +1,10 @@
 import type * as Monaco from 'monaco-editor';
-import { registerCashScriptLanguage, applyMonarchForVersion, CASHSCRIPT_LANGUAGE_ID, CASHSCRIPT_THEME_ID } from './languageDefinition';
+import {
+  registerCashScriptLanguage,
+  applyMonarchForVersion,
+  CASHSCRIPT_LANGUAGE_ID,
+  CASHSCRIPT_THEME_ID,
+} from './languageDefinition';
 import { registerCompletionProvider } from './completionProvider';
 import { registerHoverProvider } from './hoverProvider';
 import { setCashScriptCompilerVersion, onCashScriptCompilerVersionChange } from './version';
@@ -19,7 +24,7 @@ export type { CashScriptVersion } from './version';
 export function setupCashScriptLanguage(monaco: typeof Monaco): void {
   // Check if already registered to avoid duplicate registration
   const languages = monaco.languages.getLanguages();
-  if (languages.some(lang => lang.id === CASHSCRIPT_LANGUAGE_ID)) {
+  if (languages.some((lang) => lang.id === CASHSCRIPT_LANGUAGE_ID)) {
     return;
   }
 

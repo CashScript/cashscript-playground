@@ -108,7 +108,8 @@ export const globalFunctions: CompletionItemData[] = [
     label: 'toPaddedBytes',
     kind: 'Function',
     detail: 'toPaddedBytes(int value, int size) -> bytes',
-    documentation: 'Converts an integer `value` to a bytes sequence of length `size`, padded with zero-bytes. Fails at runtime if the integer does not fit into `size` bytes. (Replaces the old `bytes4(int)` / `bytes(int, 4)` padding casts.)',
+    documentation:
+      'Converts an integer `value` to a bytes sequence of length `size`, padded with zero-bytes. Fails at runtime if the integer does not fit into `size` bytes. (Replaces the old `bytes4(int)` / `bytes(int, 4)` padding casts.)',
     insertText: 'toPaddedBytes(${1:value}, ${2:size})',
     minVersion: '0.13.0',
   },
@@ -124,7 +125,8 @@ export const globalFunctions: CompletionItemData[] = [
     label: 'require',
     kind: 'Function',
     detail: 'require(bool condition, string debugMessage?)',
-    documentation: 'Requires that the condition evaluates to true, failing script execution otherwise. The optional `debugMessage` is surfaced during debug evaluation and has no effect in production.',
+    documentation:
+      'Requires that the condition evaluates to true, failing script execution otherwise. The optional `debugMessage` is surfaced during debug evaluation and has no effect in production.',
     insertText: 'require(${1:condition});',
   },
 ];
@@ -135,7 +137,8 @@ export const casts: CompletionItemData[] = [
     label: 'unsafe_int',
     kind: 'Function',
     detail: 'unsafe_int(any v) -> int',
-    documentation: 'Unsafe cast to int: reinterprets the value without runtime type enforcement. The caller is responsible for ensuring the value is a valid Script number.',
+    documentation:
+      'Unsafe cast to int: reinterprets the value without runtime type enforcement. The caller is responsible for ensuring the value is a valid Script number.',
     insertText: 'unsafe_int(${1:value})',
     minVersion: '0.13.0',
   },
@@ -143,7 +146,8 @@ export const casts: CompletionItemData[] = [
     label: 'unsafe_bool',
     kind: 'Function',
     detail: 'unsafe_bool(any v) -> bool',
-    documentation: 'Unsafe cast to bool: reinterprets the value without coercing to 1 / 0. The caller is responsible for ensuring the value is already a valid boolean.',
+    documentation:
+      'Unsafe cast to bool: reinterprets the value without coercing to 1 / 0. The caller is responsible for ensuring the value is already a valid boolean.',
     insertText: 'unsafe_bool(${1:value})',
     minVersion: '0.13.0',
   },
@@ -159,7 +163,8 @@ export const casts: CompletionItemData[] = [
     label: 'unsafe_bytes',
     kind: 'Function',
     detail: 'unsafe_bytes(any v) -> bytes',
-    documentation: 'Unsafe cast to unbounded bytes. No runtime length or type enforcement. Use `unsafe_bytesN` (e.g. `unsafe_bytes4`) to cast to a fixed length. (Replaces the old `bytes4(bytes)` truncation cast.)',
+    documentation:
+      'Unsafe cast to unbounded bytes. No runtime length or type enforcement. Use `unsafe_bytesN` (e.g. `unsafe_bytes4`) to cast to a fixed length. (Replaces the old `bytes4(bytes)` truncation cast.)',
     insertText: 'unsafe_bytes(${1:value})',
     minVersion: '0.13.0',
   },
@@ -248,7 +253,8 @@ export const instantiations: CompletionItemData[] = [
     label: 'LockingBytecodeNullData',
     kind: 'Class',
     detail: 'new LockingBytecodeNullData(bytes[] chunks)',
-    documentation: 'Creates OP_RETURN locking bytecode for data storage, with each chunk pushed the same way as the SDK\'s `addOpReturnOutput()`. Each chunk can be at most 255 bytes.',
+    documentation:
+      "Creates OP_RETURN locking bytecode for data storage, with each chunk pushed the same way as the SDK's `addOpReturnOutput()`. Each chunk can be at most 255 bytes.",
     insertText: 'new LockingBytecodeNullData([${1:data}])',
   },
 ];
@@ -354,7 +360,8 @@ export const keywords: CompletionItemData[] = [
     label: 'import',
     kind: 'Keyword',
     detail: 'Import directive',
-    documentation: 'Imports top-level functions and constants from another CashScript file, making them available as if they were declared locally. Import directives must appear at the top of the file, after any pragma directives. Paths starting with `./` or `../` are resolved relative to the importing file, and absolute paths are not supported. Other paths (e.g. `"pkg/math.cash"`) are package imports, resolved from `node_modules`.',
+    documentation:
+      'Imports top-level functions and constants from another CashScript file, making them available as if they were declared locally. Import directives must appear at the top of the file, after any pragma directives. Paths starting with `./` or `../` are resolved relative to the importing file, and absolute paths are not supported. Other paths (e.g. `"pkg/math.cash"`) are package imports, resolved from `node_modules`.',
     insertText: 'import "${1:./file.cash}";',
     minVersion: '0.14.0',
   },
@@ -376,7 +383,8 @@ export const keywords: CompletionItemData[] = [
     label: 'function',
     kind: 'Keyword',
     detail: 'Global function definition (with return values)',
-    documentation: 'Defines a reusable top-level function, declared outside the contract. It can perform `require` checks and return one or more values with a `returns (...)` clause, and can be called from contract functions or other top-level functions.',
+    documentation:
+      'Defines a reusable top-level function, declared outside the contract. It can perform `require` checks and return one or more values with a `returns (...)` clause, and can be called from contract functions or other top-level functions.',
     insertText: 'function ${1:functionName}(${2:params}) returns (${3:int}) {\n\treturn $0;\n}',
     minVersion: '0.14.0',
   },
@@ -422,13 +430,15 @@ export const keywords: CompletionItemData[] = [
     label: 'constant',
     kind: 'Keyword',
     detail: 'Constant modifier',
-    documentation: 'Declares a compile-time constant value. From 0.14 constants can also be declared at the top level of a file (e.g. `int constant FEE = 1000;`) and shared between functions and contracts.',
+    documentation:
+      'Declares a compile-time constant value. From 0.14 constants can also be declared at the top level of a file (e.g. `int constant FEE = 1000;`) and shared between functions and contracts.',
   },
   {
     label: 'return',
     kind: 'Keyword',
     detail: 'Return statement',
-    documentation: 'Returns one or more comma-separated values from a user-defined function. A value-returning function must end with a single `return` statement — early or conditional returns are not allowed.',
+    documentation:
+      'Returns one or more comma-separated values from a user-defined function. A value-returning function must end with a single `return` statement — early or conditional returns are not allowed.',
     insertText: 'return ${1:value};',
     minVersion: '0.14.0',
   },
@@ -436,7 +446,8 @@ export const keywords: CompletionItemData[] = [
     label: 'returns',
     kind: 'Keyword',
     detail: 'Return type declaration',
-    documentation: 'Declares the return type(s) of a user-defined function, e.g. `function double(int a) returns (int)`. Multiple return values are declared as `returns (T1, T2, ...)` and destructured at the call site, into fresh variables (`int q, int r = divmod(a, b);`), into existing ones (`(current, next) = nextFib(current, next);`), or a mix of both (`(current, next, int fresh) = step(current, next);`). Inside loops and branches, listing reassignments before declarations compiles to smaller bytecode.',
+    documentation:
+      'Declares the return type(s) of a user-defined function, e.g. `function double(int a) returns (int)`. Multiple return values are declared as `returns (T1, T2, ...)` and destructured at the call site, into fresh variables (`int q, int r = divmod(a, b);`), into existing ones (`(current, next) = nextFib(current, next);`), or a mix of both (`(current, next, int fresh) = step(current, next);`). Inside loops and branches, listing reassignments before declarations compiles to smaller bytecode.',
     insertText: 'returns (${1:int}) ',
     minVersion: '0.14.0',
   },
@@ -444,7 +455,8 @@ export const keywords: CompletionItemData[] = [
     label: 'unused',
     kind: 'Keyword',
     detail: 'Unused modifier',
-    documentation: 'Marks a parameter, variable or newly declared tuple destructuring target as intentionally unused, silencing the compiler warning for unused variables. The value is dropped from the stack right after its declaration and cannot be referenced later, and no parameter type enforcement is generated for unused parameters. Example: `bytes unused ignored, bytes tail = x.split(4);`.',
+    documentation:
+      'Marks a parameter, variable or newly declared tuple destructuring target as intentionally unused, silencing the compiler warning for unused variables. The value is dropped from the stack right after its declaration and cannot be referenced later, and no parameter type enforcement is generated for unused parameters. Example: `bytes unused ignored, bytes tail = x.split(4);`.',
     minVersion: '0.14.0',
   },
   {
@@ -605,7 +617,8 @@ export const thisProperties: CompletionItemData[] = [
     label: 'age',
     kind: 'Property',
     detail: 'this.age -> int',
-    documentation: 'Relative age (sequence-number) check. `require(this.age >= N)` enforces that this input is at least `N` blocks or seconds old (BIP68).',
+    documentation:
+      'Relative age (sequence-number) check. `require(this.age >= N)` enforces that this input is at least `N` blocks or seconds old (BIP68).',
   },
 ];
 
@@ -687,7 +700,7 @@ export const globalObjects: CompletionItemData[] = [
 export function createCompletionItem(
   item: CompletionItemData,
   range: Monaco.IRange,
-  monaco: typeof Monaco
+  monaco: typeof Monaco,
 ): Monaco.languages.CompletionItem {
   const kindMap: Record<string, Monaco.languages.CompletionItemKind> = {
     Function: monaco.languages.CompletionItemKind.Function,

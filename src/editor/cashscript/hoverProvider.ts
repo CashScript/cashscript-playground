@@ -57,16 +57,16 @@ buildHoverDataMap();
 // compiler version, if any.
 function getAvailableHoverItem(label: string): CompletionItemData | undefined {
   const items = hoverDataMap.get(label);
-  return items?.find(item => isAvailableInVersion(item.minVersion, item.maxVersion));
+  return items?.find((item) => isAvailableInVersion(item.minVersion, item.maxVersion));
 }
 
 // Create maps for contextual properties
-const txPropertyMap = new Map(txProperties.map(p => [p.label, p]));
-const inputPropertyMap = new Map(inputProperties.map(p => [p.label, p]));
-const outputPropertyMap = new Map(outputProperties.map(p => [p.label, p]));
-const thisPropertyMap = new Map(thisProperties.map(p => [p.label, p]));
-const arrayPropertyMap = new Map(arrayProperties.map(p => [p.label, p]));
-const consolePropertyMap = new Map(consoleProperties.map(p => [p.label, p]));
+const txPropertyMap = new Map(txProperties.map((p) => [p.label, p]));
+const inputPropertyMap = new Map(inputProperties.map((p) => [p.label, p]));
+const outputPropertyMap = new Map(outputProperties.map((p) => [p.label, p]));
+const thisPropertyMap = new Map(thisProperties.map((p) => [p.label, p]));
+const arrayPropertyMap = new Map(arrayProperties.map((p) => [p.label, p]));
+const consolePropertyMap = new Map(consoleProperties.map((p) => [p.label, p]));
 
 export function registerHoverProvider(monaco: typeof Monaco): void {
   monaco.languages.registerHoverProvider(CASHSCRIPT_LANGUAGE_ID, {
@@ -88,23 +88,14 @@ export function registerHoverProvider(monaco: typeof Monaco): void {
       }
 
       return {
-        range: new monaco.Range(
-          position.lineNumber,
-          word.startColumn,
-          position.lineNumber,
-          word.endColumn
-        ),
+        range: new monaco.Range(position.lineNumber, word.startColumn, position.lineNumber, word.endColumn),
         contents: hoverContent,
       };
     },
   });
 }
 
-function getHoverContent(
-  word: string,
-  lineUntilWord: string,
-  sourceCode: string
-): Monaco.IMarkdownString[] | null {
+function getHoverContent(word: string, lineUntilWord: string, sourceCode: string): Monaco.IMarkdownString[] | null {
   // Check for contextual properties first (tx., this., inputs., outputs.)
 
   // tx.inputs[...].property
@@ -195,7 +186,7 @@ function getHoverContent(
 
   // Check for user-defined global functions (0.14+)
   if (isAvailableInVersion('0.14.0')) {
-    const userFunction = extractGlobalFunctions(sourceCode).find(fn => fn.name === word);
+    const userFunction = extractGlobalFunctions(sourceCode).find((fn) => fn.name === word);
     if (userFunction) {
       return formatGlobalFunctionHover(userFunction);
     }
@@ -203,7 +194,7 @@ function getHoverContent(
 
   // Check for user-declared variables
   const variables = extractVariables(sourceCode);
-  const userVariable = variables.find(v => v.name === word);
+  const userVariable = variables.find((v) => v.name === word);
   if (userVariable) {
     return formatVariableHover(userVariable);
   }

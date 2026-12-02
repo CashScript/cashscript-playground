@@ -49,7 +49,7 @@ export function registerCompletionProvider(monaco: typeof Monaco): void {
       // Check if we're after 'new' keyword
       if (/\bnew\s+$/.test(lineUntilPosition)) {
         return {
-          suggestions: instantiations.map(item => createCompletionItem(item, range, monaco)),
+          suggestions: instantiations.map((item) => createCompletionItem(item, range, monaco)),
         };
       }
 
@@ -103,35 +103,35 @@ export function registerCompletionProvider(monaco: typeof Monaco): void {
 function handleDotCompletion(
   lineUntilPosition: string,
   range: Monaco.IRange,
-  monaco: typeof Monaco
+  monaco: typeof Monaco,
 ): Monaco.languages.CompletionItem[] | null {
   // Check for tx.inputs[...]. or tx.outputs[...]
   if (/tx\.inputs\s*\[[^\]]*\]\s*\.\s*\w*$/.test(lineUntilPosition)) {
-    return inputProperties.map(item => createCompletionItem(item, range, monaco));
+    return inputProperties.map((item) => createCompletionItem(item, range, monaco));
   }
 
   if (/tx\.outputs\s*\[[^\]]*\]\s*\.\s*\w*$/.test(lineUntilPosition)) {
-    return outputProperties.map(item => createCompletionItem(item, range, monaco));
+    return outputProperties.map((item) => createCompletionItem(item, range, monaco));
   }
 
   // Check for tx.inputs. or tx.outputs. (array members, e.g. .length)
   if (/tx\.(?:inputs|outputs)\s*\.\s*\w*$/.test(lineUntilPosition)) {
-    return arrayProperties.map(item => createCompletionItem(item, range, monaco));
+    return arrayProperties.map((item) => createCompletionItem(item, range, monaco));
   }
 
   // Check for tx.
   if (/\btx\s*\.\s*\w*$/.test(lineUntilPosition)) {
-    return txProperties.map(item => createCompletionItem(item, range, monaco));
+    return txProperties.map((item) => createCompletionItem(item, range, monaco));
   }
 
   // Check for this.
   if (/\bthis\s*\.\s*\w*$/.test(lineUntilPosition)) {
-    return thisProperties.map(item => createCompletionItem(item, range, monaco));
+    return thisProperties.map((item) => createCompletionItem(item, range, monaco));
   }
 
   // Check for console.
   if (/\bconsole\s*\.\s*\w*$/.test(lineUntilPosition)) {
-    return consoleProperties.map(item => createCompletionItem(item, range, monaco));
+    return consoleProperties.map((item) => createCompletionItem(item, range, monaco));
   }
 
   // Check for bytes methods (identifier followed by dot)
@@ -140,7 +140,7 @@ function handleDotCompletion(
   if (/\b\w+\s*\.\s*\w*$/.test(lineUntilPosition)) {
     // Don't show bytes methods for known objects
     if (!/\b(?:tx|this)\s*\.\s*\w*$/.test(lineUntilPosition)) {
-      return bytesMethods.map(item => createCompletionItem(item, range, monaco));
+      return bytesMethods.map((item) => createCompletionItem(item, range, monaco));
     }
   }
 
@@ -153,7 +153,7 @@ function handleDotCompletion(
 function createVariableCompletionItem(
   variable: ExtractedVariable,
   range: Monaco.IRange,
-  monaco: typeof Monaco
+  monaco: typeof Monaco,
 ): Monaco.languages.CompletionItem {
   let scopeLabel = '';
   if (variable.scope === 'contract') {
@@ -168,13 +168,15 @@ function createVariableCompletionItem(
 
   return {
     label: variable.name,
-    kind: variable.scope === 'global'
-      ? monaco.languages.CompletionItemKind.Constant
-      : monaco.languages.CompletionItemKind.Variable,
+    kind:
+      variable.scope === 'global'
+        ? monaco.languages.CompletionItemKind.Constant
+        : monaco.languages.CompletionItemKind.Variable,
     detail: `${variable.type} ${variable.name}${scopeLabel}`,
-    documentation: variable.scope === 'global'
-      ? `User-declared global constant of type ${variable.type}.`
-      : `User-declared variable of type ${variable.type}.`,
+    documentation:
+      variable.scope === 'global'
+        ? `User-declared global constant of type ${variable.type}.`
+        : `User-declared variable of type ${variable.type}.`,
     insertText: variable.name,
     range,
   };
@@ -186,7 +188,7 @@ function createVariableCompletionItem(
 function createGlobalFunctionCompletionItem(
   fn: ExtractedFunction,
   range: Monaco.IRange,
-  monaco: typeof Monaco
+  monaco: typeof Monaco,
 ): Monaco.languages.CompletionItem {
   const returnsSuffix = fn.returnTypes ? ` returns (${fn.returnTypes})` : '';
 
@@ -209,11 +211,9 @@ function createDestructuringCompletionItem(
   fn: ExtractedFunction,
   returnTypes: string[],
   range: Monaco.IRange,
-  monaco: typeof Monaco
+  monaco: typeof Monaco,
 ): Monaco.languages.CompletionItem {
-  const targets = returnTypes
-    .map((type, index) => `${type} \${${index + 1}:value${index + 1}}`)
-    .join(', ');
+  const targets = returnTypes.map((type, index) => `${type} \${${index + 1}:value${index + 1}}`).join(', ');
 
   return {
     label: `${fn.name} (destructure)`,
@@ -222,7 +222,8 @@ function createDestructuringCompletionItem(
     filterText: fn.name,
     kind: monaco.languages.CompletionItemKind.Snippet,
     detail: `${returnTypes.join(', ')} = ${fn.name}(${fn.parameters})`,
-    documentation: 'Destructures the return values of this user-defined function into new variables. A target without a type reassigns an existing variable instead, e.g. `(current, next) = nextFib(current, next);`.',
+    documentation:
+      'Destructures the return values of this user-defined function into new variables. A target without a type reassigns an existing variable instead, e.g. `(current, next) = nextFib(current, next);`.',
     insertText: `${targets} = ${fn.name}(\${${returnTypes.length + 1}});`,
     insertTextRules: monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
     range,
@@ -235,5 +236,8 @@ function createDestructuringCompletionItem(
 function splitReturnTypes(fn: ExtractedFunction): string[] {
   if (!fn.returnTypes) return [];
 
-  return fn.returnTypes.split(',').map(type => type.trim()).filter(Boolean);
+  return fn.returnTypes
+    .split(',')
+    .map((type) => type.trim())
+    .filter(Boolean);
 }

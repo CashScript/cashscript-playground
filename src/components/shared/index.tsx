@@ -1,31 +1,31 @@
-import styled from '@emotion/styled'
+import styled from '@emotion/styled';
 import { Contract, SignatureTemplate, SpendableUtxo, ConstructorArgument, Network, ContractType } from 'cashscript';
 import { decodeCashAddress, decodeCashAddressFormatWithoutPrefix } from '@bitauth/libauth';
 
 export const ColumnFlex = styled.div`
   display: flex;
   flex-direction: column;
-`
+`;
 export const RowFlex = styled.div`
   display: flex;
   flex-direction: row;
-`
+`;
 
 export interface Wallet {
-  walletName: string
-  privKey: Uint8Array
-  privKeyHex: string
-  pubKeyHex: string
-  pubKeyHashHex: string
-  address: string
-  testnetAddress: string
-  utxos: SpendableUtxo[]
+  walletName: string;
+  privKey: Uint8Array;
+  privKeyHex: string;
+  pubKeyHex: string;
+  pubKeyHashHex: string;
+  address: string;
+  testnetAddress: string;
+  utxos: SpendableUtxo[];
 }
 
 export interface ContractInfo {
-  contract: Contract
-  utxos: SpendableUtxo[] | undefined
-  args: Array<ConstructorArgument | string>
+  contract: Contract;
+  utxos: SpendableUtxo[] | undefined;
+  args: Array<ConstructorArgument | string>;
 }
 
 export interface NamedUtxo extends SpendableUtxo {
@@ -41,22 +41,22 @@ export interface ContractUtxo extends NamedUtxo {
 }
 
 export interface TinyContractObj {
-  contractName: string
-  contractType: ContractType
-  artifactName: string
-  network: Network
-  args: (string | ConstructorArgument)[]
+  contractName: string;
+  contractType: ContractType;
+  artifactName: string;
+  network: Network;
+  args: (string | ConstructorArgument)[];
 }
 
 export function readAsType(value: string, type: string) {
   if (type === 'int') {
     try {
-      if (value == "-") return "" // don't error on minus sign
+      if (value == '-') return ''; // don't error on minus sign
       return BigInt(value);
     } catch (error) {
-      alert("Should only have numbers in the integer field")
+      alert('Should only have numbers in the integer field');
     }
-    return ""
+    return '';
   } else if (type === 'bool') {
     return value === 'true';
   } else if (type === 'sig') {
@@ -87,12 +87,12 @@ export function readAsType(value: string, type: string) {
 export function readAsConstructorType(value: string, type: string) {
   if (type === 'int') {
     try {
-      if (value == "-") return "" // don't error on minus sign
+      if (value == '-') return ''; // don't error on minus sign
       return BigInt(value);
     } catch (error) {
-      alert("Should only have numbers in the integer field")
+      alert('Should only have numbers in the integer field');
     }
-    return ""
+    return '';
   } else if (type === 'bool') {
     return value === 'true';
   } else if (type === 'bytes20') {
@@ -115,15 +115,15 @@ export function readAsConstructorType(value: string, type: string) {
 }
 
 export function isHexString(value: string): boolean {
-  return /^[0-9a-fA-F]+$/.test(value) && value.length % 2 === 0 && value.length > 0
+  return /^[0-9a-fA-F]+$/.test(value) && value.length % 2 === 0 && value.length > 0;
 }
 
 export function hexToUint8Array(hex: string): Uint8Array {
-  const bytes = new Uint8Array(hex.length / 2)
+  const bytes = new Uint8Array(hex.length / 2);
   for (let i = 0; i < hex.length; i += 2) {
-    bytes[i / 2] = parseInt(hex.substring(i, i + 2), 16)
+    bytes[i / 2] = parseInt(hex.substring(i, i + 2), 16);
   }
-  return bytes
+  return bytes;
 }
 
 export const ExplorerString = {
@@ -133,5 +133,5 @@ export const ExplorerString = {
   testnet3: 'http://testnet.imaginary.cash',
   testnet4: 'https://testnet4.imaginary.cash',
   chipnet: 'https://chipnet.imaginary.cash',
-  regtest: ''
-}
+  regtest: '',
+};
