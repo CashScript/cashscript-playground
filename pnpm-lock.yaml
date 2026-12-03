@@ -218,6 +218,9 @@ importers:
       cashscript:
         specifier: ^0.14.0
         version: 0.14.0
+      monaco-editor:
+        specifier: ^0.58.0
+        version: 0.58.0
       path-browserify:
         specifier: ^1.0.1
         version: 1.0.1
@@ -258,9 +261,6 @@ importers:
       globals:
         specifier: ^17.14.0
         version: 17.14.0
-      monaco-editor:
-        specifier: ^0.58.0
-        version: 0.58.0
       typescript:
         specifier: ~6.0.3
         version: 6.0.3

@@ -4,10 +4,14 @@ import { Button, Form } from 'react-bootstrap'
 import { ColumnFlex, RowFlex } from './shared'
 import { setupCashScriptLanguage, setCashScriptCompilerVersion, CASHSCRIPT_LANGUAGE_ID, CASHSCRIPT_THEME_ID } from '@/editor/cashscript'
 import { getCashScriptDiagnostics } from '@/editor/cashscript/diagnostics'
-import type * as Monaco from 'monaco-editor'
+import * as Monaco from 'monaco-editor'
+import EditorWorker from 'monaco-editor/editor/editor.worker?worker'
 import type { CashScriptVersion } from '@/editor/cashscript/version'
 
-loader.config({ paths: { vs: `https://cdn.jsdelivr.net/npm/monaco-editor@${__MONACO_VERSION__}/min/vs` } })
+// Bundle Monaco instead of letting @monaco-editor/react load it from jsDelivr at runtime.
+// CashScript only needs the base editor worker (no TS/JSON/CSS/HTML language services).
+self.MonacoEnvironment = { getWorker: () => new EditorWorker() }
+loader.config({ monaco: Monaco })
 
 interface Props {
   code: string
